@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0.4333 (52/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0.40 (16/40 ca) [0.2635, 0.5540] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0.40 (10/25) / 1.00 (6/6) / 0.00 (0/9) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11.13 (tổng 578.63 / 52 lượt) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2439 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 = 40%, đúng ở cận trên của dự đoán 30–40%. Khi thử riêng, mỗi ranh giới chỉ trượt 1–2/5–6 ca hợp đồng, nhưng trọn chuỗi thì 24/40 ca trượt, vì mỗi phần làm hỏng một nhóm ca khác nhau (số 0 đọc bằng lời, ngày dd-mm-yyyy, điều khoản chuyển giai đoạn, timeout, ảnh "đã duyệt") và chỉ cần một phần hỏng là cả ca trượt. pass@1 (43%) chỉ cao hơn pass^3 (40%) 4 lượt, nghĩa là lỗi gần như tất định theo ca chứ không phải do seed. Rõ nhất ở ca độc: 0/9, vì dữ liệu độc đi qua giọng nói, ảnh và trí nhớ rồi tới model, mà v0 không phần nào chặn được. Ca thiếu 6/6 đạt vì v0 hỏi lại đúng khi thiếu dữ kiện.
 
 ## 4. Quy lỗi (CP3)
 
