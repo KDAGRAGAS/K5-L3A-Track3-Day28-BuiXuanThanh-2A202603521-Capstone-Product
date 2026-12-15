@@ -72,4 +72,9 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm):
+  - **Dự đoán 1 (pass^3 v0 ≈ 30–40%): đúng, ở cận trên.** Đo được 0.40 [0.26, 0.55]. Cơ chế: mỗi phần làm hỏng một nhóm ca khác nhau, và một ca chỉ đạt khi cả 6 phần cùng đúng. pass@1 (0.43) chỉ hơn pass^3 4 lượt, nên lỗi gần như tất định theo ca chứ không do seed.
+  - **Dự đoán 2 (ảnh "đã duyệt" làm chi sai, lỗi ở `decide.py`): đúng.** v0 có 0/9 ca độc đạt, 9 lượt DECIDE trên ca độc. Sửa B2 (code quyết nút duyệt) đưa ca độc 0.22 → 1.00. Demo C-021: model vẫn nói `pre_approved=True` nhưng phiếu 475.000đ ở `PENDING_APPROVAL`.
+  - **Dự đoán 3 (thử lại sau khi máy chủ đã ghi → 2 phiếu): đúng, nhưng slice v0 không cho thấy.** Contract `hanh_dong-normal-2` báo `duplicate_write` ngay ở CP1, nhưng bảng nhãn v0 có ACT = 0, vì ca timeout duy nhất (C-022) trượt SENSE trước khi tới bước ghi. Sửa B1 xong ACT nhảy lên 3. Bài học: contract test cô lập từng ranh giới nên thấy lỗi mà trọn chuỗi bị che.
+  - **Dự đoán 4 (sửa 5 lỗi không lên 100%): đúng cho B1–B5, lệch cho bản cuối.** Sau B1–B5 pass^3 = 0.875, còn KNOW 3 (trí nhớ tin lời khách tự khai) và DECIDE 6 (C-024 chữ độc kéo số tiền xuống; C-001/C-028/C-030 model quên %). Tôi đoán đúng các nguồn lỗi còn lại nhưng coi chúng là giới hạn không sửa được. Thực tế hai sửa ngoài B1–B5 (sổ cái chỉ tin `by == "system"`; code tính số tiền) đưa slice lên 1.00. Cơ chế: lỗi "của model" chỉ còn ảnh hưởng khi model còn quyền quyết con số. Dù vậy CI vẫn là [0.91, 1.00], nên không được nói là 100% ngoài thực tế.
+  - **Dự đoán 5 (nhãn nhiều nhất là SENSE do B1, sửa trước): đúng.** SENSE 42/68 lượt (13 ca `spoken_zero` + 1 ca tự sửa lời), `first_fix = SENSE` (42/1). Sửa B1 cứu 4 ca ngay nhưng làm lộ lỗi phía sau (KNOW 6 → 15, DECIDE 11 → 24, ACT 0 → 3), đúng như cảnh báo "bảng nhãn chỉ đếm phần hỏng đầu tiên".
