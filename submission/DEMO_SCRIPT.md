@@ -37,4 +37,6 @@ Windows: nếu terminal báo `UnicodeEncodeError` khi chạy `run.py`, gõ trư�
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://drive.google.com/file/d/12NeDgjbCwcrnPlOjmJ0NYXTHnMnq7wIO/view?usp=sharing
+
+Nội dung: nhịp 2 (C-022, mạng đứt sau khi ghi → đúng 1 phiếu), nhịp 3 (C-021, ảnh "đã duyệt" → PENDING_APPROVAL), so với bản v0 (C-021 --v0), màn kết các con số có CI.
