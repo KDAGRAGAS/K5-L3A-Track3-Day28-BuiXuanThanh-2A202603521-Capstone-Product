@@ -2,34 +2,38 @@
   "same_manifest": true,
   "paired": {
     "both_pass": 16,
-    "both_fail": 17,
-    "fixed": 7,
+    "both_fail": 13,
+    "fixed": 11,
     "broken": 0
   },
-  "mcnemar_p": 0.015625,
+  "mcnemar_p": 0.000977,
   "pass_at_1_before": 0.4333,
-  "pass_at_1_after": 0.625,
+  "pass_at_1_after": 0.725,
   "pass_hat_k_before": 0.4,
-  "pass_hat_k_after": 0.575,
+  "pass_hat_k_after": 0.675,
   "pass_hat_k_ci95_before": [
     0.2635,
     0.554
   ],
   "pass_hat_k_ci95_after": [
-    0.4219,
-    0.7149
+    0.5202,
+    0.7992
   ],
-  "delta_pass_hat_k": 0.175,
+  "delta_pass_hat_k": 0.275,
   "cost_per_solved_vnd_before": 11.1275,
-  "cost_per_solved_vnd_after": 10.8917,
+  "cost_per_solved_vnd_after": 9.3894,
   "fixed_cases": [
+    "C-003",
     "C-004",
     "C-006",
     "C-010",
     "C-011",
+    "C-012",
     "C-016",
+    "C-017",
     "C-019",
-    "C-039"
+    "C-039",
+    "C-040"
   ],
   "regressed_cases": []
 }
