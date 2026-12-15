@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
+WORD2DIGIT = {"không": "0", "linh": "0", "lẻ": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
               "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "bẩy": "7", "tám": "8", "chín": "9"}
 # "không" KHÔNG phải từ đệm ở đây: sau "đê hát" nó là chữ số 0 ("đê hát hai không bảy" = DH-207).
 FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}
