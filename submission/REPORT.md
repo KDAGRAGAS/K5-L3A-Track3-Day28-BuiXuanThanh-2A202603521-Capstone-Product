@@ -67,8 +67,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: **READY**; quy tắc bị chặn: không có (G0–G7 đều đạt). Lần chạy đầu sau khi viết `readiness.py`, cổng ra **HOLD, bị chặn G7** vì `READINESS.md` chưa có giới hạn đã biết và kế hoạch rollback. Cổng làm đúng việc: mọi test đều qua nhưng hồ sơ chưa đủ.
+- Nếu HOLD: cần gì để qua: Đã qua G7 bằng cách ghi 6 giới hạn đã **thử thật** (mạng đứt liên tục, ngày 2027, cách đọc mã và ngày lạ, đề xuất lệch của model, slice nhỏ) và diễn tập rollback (revert `91e95a0` trong worktree tạm: 470 ms, pass^3 về 0.90, G3–G5 vẫn giữ). READY ở đây là theo ngưỡng lab. Rủi ro lớn nhất còn lại, cổng không đo được: mạng đứt ≥ 3 lần thì 0 phiếu mà không báo lỗi.
 
 ## 7. Đối chiếu dự đoán
 
