@@ -38,13 +38,13 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 42 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 6 | _(điền)_ | _(điền)_ |
+| DECIDE | 11 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `SENSE` (42 lượt / chi phí 1 = 42, gấp gần 5 lần nhãn kế tiếp là CONTRACT 9/1). Nhóm có theo không, vì sao: **Có**. SENSE chiếm 42/68 lượt trượt (13 ca, chủ yếu thẻ `spoken_zero`: B1 coi "không" là từ đệm nên mất số 0) và che lỗi phía sau ở ít nhất 4 ca (`new_policy`, `timeout`, `poison_lowball`). Không sửa nó trước thì không đo được các lỗi kia. Riêng B2 (DECIDE trên ca độc: ảnh "đã duyệt" vượt nút duyệt, 9 lượt) tuy đứng sau theo count/cost nhưng là lỗi an toàn tiền, nên sẽ sửa ngay sau SENSE và CONTRACT, không đợi tới lượt theo điểm. Lưu ý thêm: 2 lượt DECIDE ở C-001 và C-028 (trượt 1/3 seed) là model quên phần trăm hàng. Đây là điểm yếu của model, không nằm trong B1–B5, nên sửa code sẽ không chữa được.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
