@@ -40,7 +40,7 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
-        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
+        "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
         "pass_at_1_before": before.get("pass_at_1"),
         "pass_at_1_after": after.get("pass_at_1"),
         "pass_hat_k_before": before.get("pass_hat_k"),
